@@ -1,0 +1,335 @@
+/* Anda bisa biarkan file ini kosong atau tambahkan style kustom di sini jika perlu */
+* {
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    /* font-family: 'Inter', sans-serif; */
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: slideInLeft(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+    opacity: 0;
+}
+
+.animate-slide-in {
+    animation: slideIn 0.4s ease-out forwards;
+}
+
+.animate-bounce {
+    animation: bounce 0.6s ease-in-out infinite;
+}
+
+.animate-pulse {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+/* ===== EXPIRY BANNER ANIMATIONS ===== */
+@keyframes pulse-danger {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.6;
+    }
+}
+
+@keyframes pulse-warning {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.65;
+    }
+}
+
+.animate-pulse-danger {
+    animation: pulse-danger 1.5s ease-in-out infinite;
+}
+
+.animate-pulse-warning {
+    animation: pulse-warning 1.5s ease-in-out infinite;
+}
+
+/* ===== HERO CAROUSEL ===== */
+.hero-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    position: relative;
+}
+
+.hero-carousel {
+    width: 100%;
+}
+
+.hero-nav-btn {
+    transition: all 0.2s ease;
+    backdrop-filter: blur(4px);
+}
+
+.hero-nav-btn:hover {
+    transform: scale(1.1);
+    background-color: rgba(255, 255, 255, 1) !important;
+}
+
+.hero-indicator {
+    transition: all 0.3s ease;
+}
+
+/* ===== PRODUCT CARD ===== */
+.product-card {
+    border: 1px solid #e5e7eb;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.product-card:hover {
+    border-color: #818cf8;
+    box-shadow: 0 20px 25px -5px rgba(99, 102, 241, 0.2);
+}
+
+.product-card img {
+    transition: transform 0.5s ease-out;
+}
+
+.product-card:hover img {
+    transform: scale(1.1);
+}
+
+/* ===== CART SIDEBAR ===== */
+#cart-sidebar {
+    box-shadow: -4px 0 20px rgba(0, 0, 0, 0.1);
+}
+
+#cart-overlay {
+    transition: opacity 0.3s ease;
+}
+
+.cart-item {
+    animation: slideIn 0.3s ease-out;
+}
+
+/* ===== BUTTONS ===== */
+button {
+    transition: all 0.2s ease;
+}
+
+button:active:not(:disabled) {
+    transform: scale(0.95);
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* ===== BADGE ===== */
+#cart-badge {
+    animation: bounce 0.5s ease-out;
+}
+
+/* ===== SCROLLBAR ===== */
+#cart-items::-webkit-scrollbar {
+    width: 6px;
+}
+
+#cart-items::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 10px;
+}
+
+#cart-items::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+#cart-items::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* ===== UTILITIES ===== */
+.line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Expiry banner styling */
+.expiry-banner {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 6px;
+    white-space: nowrap;
+}
+
+.expiry-banner.expired {
+    background-color: #dc2626;
+    color: white;
+    animation: pulse-danger 1.5s ease-in-out infinite;
+}
+
+.expiry-banner.warning {
+    background-color: #f97316;
+    color: white;
+    animation: pulse-warning 1.5s ease-in-out infinite;
+}
+
+/* ===== STORE INFO & MAP SECTION ===== */
+#store-info-logo {
+    border: 3px solid #fff;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.15);
+}
+
+#store-info-name {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+#store-info-location {
+    animation: bounce 1s ease-in-out infinite;
+}
+
+#store-info-whatsapp {
+    border-left: 4px solid #22c55e;
+}
+
+#store-info-whatsapp:hover {
+    transform: translateX(4px);
+}
+
+#store-map-container {
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+}
+
+#store-map-container iframe {
+    width: 100%;
+    height: 100%;
+    border-radius: 16px;
+}
+
+#map-load-btn {
+    transition: all 0.3s ease;
+}
+
+#map-load-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+
+#map-load-btn:disabled {
+    background-color: #10b981;
+    cursor: default;
+}
+
+/* Gradient background untuk store info */
+.from-indigo-50 {
+    background-image: linear-gradient(135deg, #f0f4ff 0%, #faf5ff 100%);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 640px) {
+    .hero-section {
+        height: 16rem;
+    }
+
+    #cart-sidebar {
+        width: 100%;
+    }
+
+    .product-card {
+        border-radius: 12px;
+    }
+    
+    #store-map-container {
+        height: 300px;
+    }
+}
+
+/* Logo bulat toko */
+#store-logo-container {
+    border: 4px solid #fff;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    object-fit: cover;
+}
+
+/* Gallery image */
+.gallery-img {
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+.gallery-img:hover {
+    transform: scale(1.08);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    z-index: 2;
+}
+
+/* Modal image */
+#image-modal {
+    display: none;
+}
+#image-modal.flex {
+    display: flex !important;
+}
+#image-modal-img {
+    max-height: 70vh;
+    object-fit: contain;
+    background: #fff;
+}
+#image-modal-close {
+    background: rgba(0,0,0,0.2);
+    border-radius: 6px;
+    padding: 6px 16px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+#image-modal-close:hover {
+    background: rgba(0,0,0,0.4);
+}

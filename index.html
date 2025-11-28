@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>King Sembako - Belanja Online Mudah</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gray-50">
+    <!-- NAVBAR -->
+    <nav class="sticky top-0 z-40 bg-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center space-x-3">
+                    <div id="nav-logo" class="w-10 h-10 rounded-full bg-indigo-600 bg-cover bg-center"></div>
+                    <h1 id="nav-store-name" class="text-xl font-bold text-gray-900">King Sembako</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button id="cart-toggle-btn" class="relative p-2 text-gray-600 hover:text-indigo-600 transition">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 9m10 0h2m-2 0a2 2 0 100 4 2 2 0 000-4zm0 0a2 2 0 100 4 2 2 0 000-4z"></path>
+                        </svg>
+                        <span id="cart-badge" class="absolute -top-1 -right-1 bg-red-500 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center hidden">0</span>
+                    </button>
+                    <a id="nav-whatsapp" href="#" target="_blank" class="px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition font-semibold text-sm">
+                        💬 Chat
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO BANNER CAROUSEL -->
+    <section class="hero-section relative h-64 sm:h-96 bg-gray-200 overflow-hidden">
+        <div class="hero-carousel absolute inset-0 flex transition-transform duration-500 ease-out" id="hero-carousel">
+            <!-- Slides akan di-generate dari JS -->
+        </div>
+        <button class="hero-nav-btn absolute left-4 top-1/2 -translate-y-1/2 z-20 bg-white/80 hover:bg-white rounded-full p-2 transition" data-direction="prev">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+        </button>
+        <button class="hero-nav-btn absolute right-4 top-1/2 -translate-y-1/2 z-20 bg-white/80 hover:bg-white rounded-full p-2 transition" data-direction="next">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+        </button>
+        <div class="hero-indicators absolute bottom-4 left-1/2 -translate-x-1/2 flex space-x-2 z-20">
+            <!-- Indicators akan di-generate -->
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+            <!-- SIDEBAR FILTERS -->
+            <aside class="lg:col-span-1">
+                <div class="bg-white rounded-xl shadow-md p-6 sticky top-24">
+                    <h3 class="text-lg font-bold text-gray-900 mb-4">Filter</h3>
+                    
+                    <!-- Kategori -->
+                    <div class="mb-6">
+                        <h4 class="font-semibold text-gray-800 mb-3 text-sm">Kategori</h4>
+                        <div id="category-filter" class="space-y-2">
+                            <label class="flex items-center cursor-pointer group">
+                                <input type="radio" name="category" value="all" checked class="mr-3 category-radio">
+                                <span class="text-sm text-gray-700 group-hover:text-indigo-600">Semua Produk</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Harga -->
+                    <div class="mb-6">
+                        <h4 class="font-semibold text-gray-800 mb-3 text-sm">Harga</h4>
+                        <input type="range" id="price-filter" min="0" max="500000" step="10000" class="w-full cursor-pointer">
+                        <p class="text-xs text-gray-500 mt-2">Max: <span id="price-value">Rp 500.000</span></p>
+                    </div>
+
+                    <!-- Sort -->
+                    <div>
+                        <h4 class="font-semibold text-gray-800 mb-3 text-sm">Urutkan</h4>
+                        <select id="sort-select" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm">
+                            <option value="newest">Terbaru</option>
+                            <option value="price-low">Harga Terendah</option>
+                            <option value="price-high">Harga Tertinggi</option>
+                            <option value="name">Nama A-Z</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- STORE INFO SIDEBAR -->
+                <div class="bg-white rounded-xl shadow-md p-6 mt-6 hidden lg:block">
+                    <h3 class="font-bold text-gray-900 mb-4">Tentang Toko</h3>
+                    <div id="store-sidebar-info" class="space-y-3 text-sm text-gray-700">
+                        <!-- Generated from JS -->
+                    </div>
+                </div>
+            </aside>
+
+            <!-- PRODUCTS GRID -->
+            <section class="lg:col-span-3">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-2xl font-bold text-gray-900">Produk Terpopuler</h2>
+                    <p id="product-count" class="text-sm text-gray-500">0 produk</p>
+                </div>
+                <div id="product-list-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Product cards akan di-generate -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- STORE INFO & MAP SECTION -->
+    <section class="bg-white border-t border-gray-200 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Store Info Card -->
+                <div class="bg-gradient-to-br from-indigo-50 to-purple-50 rounded-2xl p-8 shadow-md hover:shadow-lg transition-all">
+                    <div class="flex items-center space-x-4 mb-6">
+                        <div id="store-info-logo" class="w-16 h-16 rounded-full bg-indigo-600 bg-cover bg-center shadow-md"></div>
+                        <div>
+                            <h2 id="store-info-name" class="text-2xl font-bold text-gray-900">Nama Toko</h2>
+                            <p id="store-info-location" class="text-indigo-600 font-semibold">📍 Lokasi</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div>
+                            <h3 class="text-sm font-semibold text-gray-600 mb-2">Tentang Toko</h3>
+                            <p id="store-info-desc" class="text-gray-700 leading-relaxed text-sm">Deskripsi toko</p>
+                        </div>
+
+                        <div class="border-t border-indigo-200 pt-4">
+                            <h3 class="text-sm font-semibold text-gray-600 mb-3">Hubungi Kami</h3>
+                            <div class="space-y-2">
+                                <a id="store-info-whatsapp" href="#" target="_blank" class="flex items-center space-x-3 p-3 bg-white rounded-lg hover:bg-green-50 transition group">
+                                    <div class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center text-white">
+                                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M10.001 2C5.582 2 2 5.582 2 10.001c0 1.517.412 2.935 1.146 4.142L2.01 18l3.96-1.137A7.953 7.953 0 0010.001 18c4.418 0 8-3.582 8-7.999C18 5.582 14.418 2 10.001 2z"></path>
+                                        </svg>
+                                    </div>
+                                    <div class="group-hover:translate-x-1 transition">
+                                        <p class="text-xs text-gray-500">WhatsApp</p>
+                                        <p id="store-info-phone" class="text-sm font-semibold text-gray-900">+62 821-7567-1932</p>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Rating/Status -->
+                    <div class="mt-6 p-4 bg-white rounded-lg border border-indigo-100">
+                        <div class="flex items-center justify-between mb-3">
+                            <h4 class="text-sm font-semibold text-gray-700">Status Toko</h4>
+                            <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-bold">🟢 Buka</span>
+                        </div>
+                        <p class="text-xs text-gray-600">Jam Operasional: 08:00 - 22:00 WIB</p>
+                    </div>
+                </div>
+
+                <!-- Map Section -->
+                <div class="rounded-2xl overflow-hidden shadow-md hover:shadow-lg transition-all">
+                    <div id="store-map-container" class="w-full h-96 bg-gray-200 relative">
+                        <div class="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-gray-200 to-gray-300">
+                            <div class="text-center">
+                                <div class="text-5xl mb-3">🗺️</div>
+                                <p class="text-gray-600 font-semibold">Klik tombol untuk melihat peta</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-4 border-t border-gray-200">
+                        <button id="map-load-btn" class="w-full px-4 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-lg transition flex items-center justify-center space-x-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                            <span>Buka Lokasi di Google Maps</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FLOATING CART SIDEBAR -->
+    <div id="cart-sidebar" class="fixed inset-y-0 right-0 w-full sm:w-96 bg-white shadow-2xl transform translate-x-full transition-transform duration-300 z-50 flex flex-col">
+        <div class="flex items-center justify-between p-6 border-b">
+            <h2 class="text-xl font-bold text-gray-900">Keranjang Belanja</h2>
+            <button id="cart-close-btn" class="text-gray-500 hover:text-gray-900 transition">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+
+        <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <p id="cart-empty-message" class="text-center text-gray-500 py-8">Keranjang Anda kosong</p>
+        </div>
+
+        <div class="border-t p-6 space-y-4">
+            <div class="flex justify-between items-center text-lg font-bold">
+                <span>Total:</span>
+                <span id="cart-total" class="text-indigo-600">Rp 0</span>
+            </div>
+            <button id="whatsapp-order-btn" disabled class="w-full bg-green-500 hover:bg-green-600 disabled:bg-gray-300 text-white font-bold py-3 px-4 rounded-lg transition duration-300 flex items-center justify-center space-x-2">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M10.001 2C5.582 2 2 5.582 2 10.001c0 1.517.412 2.935 1.146 4.142L2.01 18l3.96-1.137A7.953 7.953 0 0010.001 18c4.418 0 8-3.582 8-7.999C18 5.582 14.418 2 10.001 2z"></path>
+                </svg>
+                <span>Pesan via WhatsApp</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- OVERLAY -->
+    <div id="cart-overlay" class="fixed inset-0 bg-black/50 hidden z-40 transition-opacity duration-300"></div>
+
+    <!-- IMAGE MODAL -->
+    <div id="image-modal" class="fixed inset-0 bg-black bg-opacity-70 hidden items-center justify-center z-50 p-4">
+        <div class="max-w-2xl w-full relative">
+            <button id="image-modal-close" class="absolute -top-10 right-0 text-white font-bold hover:text-gray-300 transition">✕</button>
+            <img id="image-modal-img" src="" alt="Preview" class="w-full rounded-lg shadow-xl">
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script type="module" src="js/lib/supabaseClient.js"></script>
+    <script type="module" src="js/products.js"></script>
+    <script type="module" src="js/buyer.js"></script>
+    <script type="module" src="js/ui.js"></script>
+</body>
+</html>
